@@ -18,6 +18,21 @@ pipeline {
                 sh 'mvn clean compile'
             }
         }
+        
+stage('Deploy to Tomcat') {
+    steps {
+        sh '''
+            test -f target/myjava-project-1.0.war
+
+            cp target/myjava-project-1.0.war \
+            /opt/tomcat/webapps/myjava-project-1.0.war.tmp
+
+            mv /opt/tomcat/webapps/myjava-project-1.0.war.tmp \
+            /opt/tomcat/webapps/myjava-project-1.0.war
+        '''
+    }
+}
+
 
         stage('Test') {
             steps {
